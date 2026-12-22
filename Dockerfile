@@ -77,6 +77,10 @@ EXPOSE 2358
 
 WORKDIR /api
 
+# Debian 10 (Buster) ships glibc 2.28, while precompiled Linux gems (pg, nokogiri) require GLIBC_2.29.
+# Force source compilation on the ruby platform while keeping Gemfile.lock multi-platform.
+ENV BUNDLE_FORCE_RUBY_PLATFORM="true"
+
 COPY Gemfile* ./
 RUN RAILS_ENV=production bundle
 
