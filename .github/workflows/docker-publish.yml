@@ -20,7 +20,7 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ghcr.io/fair-cloud-ai/j0
+  IMAGE_NAME: ghcr.io/SahilFCAI/j0
 
 jobs:
   build-and-push:
