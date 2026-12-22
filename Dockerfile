@@ -19,7 +19,12 @@ ENV GEM_HOME "/opt/.gem/"
 
 # Install Ruby 3.4.13 with YJIT into /usr/local/ruby-3.4.13 while preserving
 # /usr/local/ruby-2.7.0 from judge0/compilers:1.4.0 for language id 72.
-RUN apt-get update && \
+# Redirect EOL Debian 10 (Buster) apt repositories to archive.debian.org.
+RUN sed -i -E \
+      -e 's|https?://[^[:space:]]*deb\.debian\.org|http://archive.debian.org|g' \
+      -e 's|https?://security\.debian\.org(/debian-security)?|http://archive.debian.org/debian-security|g' \
+      /etc/apt/sources.list && \
+    apt-get -o Acquire::Check-Valid-Until=false update && \
     apt-get install -y --no-install-recommends \
       build-essential \
       ca-certificates \
